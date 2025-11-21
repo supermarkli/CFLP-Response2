@@ -1,0 +1,132 @@
+\documentclass[12pt]{article}
+
+\usepackage{caption}
+\usepackage{acronym}
+\usepackage{xspace}
+\usepackage{titlesec}
+\usepackage[UTF8]{ctex}
+
+%% Language
+\usepackage{microtype}
+\usepackage{csquotes}
+
+%% Fonts
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+% \usepackage{newcent} % different font
+%\usepackage[scaled]{beramono} % different monospace font
+
+
+%% Foot
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage[a4paper,total={160mm,245mm},left=25mm,top=25mm]{geometry}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{.5pt}
+\usepackage[shortlabels]{enumitem}
+\newlist{detail}{itemize}{3}
+\setlist[detail, 1]{label=\textbullet,leftmargin=21pt,nosep}
+
+
+%% Review Response Package
+\usepackage[journal={},
+            manuscript={20250204},
+            editor={编辑与审稿专家}]{reviewresponse}
+            % 元数据改为中文环境与新稿号
+
+%% Bibliography
+\usepackage[backend=biber,style=ieee,dashed=false,url=false,isbn=false,defernumbers=true,refsection=section]{biblatex}
+\bibliography{literature.bib}
+
+\usepackage[hidelinks]{hyperref}
+
+\title{基于可信执行环境的联邦学习平台}
+\author{李子豪 \hspace{1em} 张锋巍}
+
+\begin{document}
+\newacro{TEE}{\textit{Trusted Execution Environment}}
+\newacro{REE}{\textit{Rich Execution Environment}}
+\newacro{PMP}{\textit{Physical Memory Protection}}
+\newacro{CSR}{\textit{Control and Status Register}}
+\newacro{EModule}{\textit{Enclave Module}}
+\newacro{TCB}{\textit{Trusted Computing Base}}
+\newacro{LPMP}{\textit{Logical PMP}}
+
+\newacro{ISA}{\textit{Instruction Set Architecture}}
+\newacro{SBI}{\textit{Supervisor Binary Interface}}
+\newacro{ABI}{\textit{Application Binary Interface}}
+\newacro{PRM}{\textit{Processor Reserved Memory}}
+\newacro{TZASC}{\textit{TrustZone Address Space Controller}}
+\newacro{EApp}{\textit{Enclave Application}}
+\newacro{EModule}{\textit{Enclave Module}}
+\newacro{SM}{Security Monitor}
+\newacro{DoS}{\textit{Denial-of-service}}
+\newacro{LRU}{\textit{Least Recently Used}}
+\newacro{MITM}{\textit{Man in the Middle}}
+\newacro{MMIO}{\textit{Memory Mapped I/O}}
+\newacro{DMA}{\textit{Direct Memory Access}}
+\newacro{LPMP}{\textit{Logical PMP}}
+\newacro{IPI}{\textit{Inter-processor Interrupt}}
+\newacro{SDK}{\textit{Software Development Kit}}
+\newacro{CMA}{\textit{Contiguous Memory Allocator}}
+\newacro{RAMFS}{\textit{RAM File System}}
+\newacro{TRNG}{\textit{True Random Number Generator}}
+\newacro{TLS}{\textit{Transport Layer Security}}
+\newacro{PMPR}{PMP Reversal}
+\newacro{JVM}{Java Virtual Machine}
+\newacro{GC}{Garbage Collector}
+\newacro{EM}{Enclave Manager}
+\newacro{MM}{Memory Manager}
+\newacro{LC}{LPMP Controller}
+\newacro{MCC}{Message Channel Controller}
+\newacro{LoC}{\textit{Lines of Code}}
+
+\newcommand{\work}{\mbox{\textsc{Coffer}}\xspace}
+% 设置 section 编号为罗马数字
+\renewcommand\thesection{\Roman{section}}
+% 设置 subsection 编号为 A. B. C.
+\renewcommand\thesubsection{\Alph{subsection}.}
+% section 样式：居中，大写，小型大写
+\titleformat{\section}
+  {\centering\normalfont\scshape}{\thesection.}{1em}{}
+% subsection 样式：斜体
+\titleformat{\subsection}
+  {\normalfont\itshape}{\thesubsection}{1em}{}
+\maketitle
+
+% Cover Letter
+\input{cover_letter.tex}
+\setcounter{page}{0}
+\pagestyle{fancy}
+% Clear all header and footer fields first to ensure no headers are shown
+\fancyhf{}
+\fancyfoot[R]{\thepage\ / \pageref{LastPage}}
+\fancyfoot[L]{修改说明（稿号：20250204）}
+\fancyfoot[C]{\ }
+
+% Table of Contents
+\clearpage
+\markboth{}{}
+\tableofcontents
+\markboth{}{}
+
+% Response to Editor
+\editor
+\begin{generalcomment}
+	尊敬的编辑与审稿专家：您好！非常感谢您和审稿专家们在百忙之中对我们的稿件《基于可信执行环境的联邦学习平台》（稿号：20250204）提出的宝贵且富有建设性的审稿意见。这些意见极大地帮助我们提升了论文的质量。我们已经根据所有意见，对论文进行了认真、逐条的修改。主要的修改包括：
+\begin{itemize}
+    \item \textbf{重构与澄清核心概念：} 新增“威胁模型与安全假设”章节，重写了 TEE 基本思想、联邦模拟平台与实验平台关系等关键定义，确保了文章核心概念的清晰与准确。
+    \item \textbf{补充系统设计细节：} 详细阐述了平台的通信机制 (基于gRPC框架)、身份验证、数据加密与安全设计，回应了关于系统可用性、安全性和部署的疑问。
+    \item \textbf{深化实验分析：} 不再局限于数据对比，而是从算法机理、模型架构等维度深入剖析了实验结果差异的根本原因，提升了分析的深度。
+    \item \textbf{增强图表可读性：} 重绘了图4（平台时序图）与图6（性能对比图），优化了排版与字体，确保了图表的清晰易读。
+    \item \textbf{增补安全性分析：} 新增“安全性分析”章节，系统性论述了平台如何在计算、传输和存储全周期内保障机密性与完整性。
+\end{itemize}
+以下是我们对审稿意见的逐条回复。
+\end{generalcomment}
+
+%\include{responses/summary}
+\include{responses/resp-1}
+\include{responses/resp-2}
+
+
+\end{document}
